@@ -3,52 +3,62 @@ import std.process : execute;
 import std.stdio;
 import std.string;
 import webview;
-import tinyfiledialogs;
+//import tinyfiledialogs; old shit
+import std.json : parseJSON;
 
+public bool Debug = true;
 
-void main()
+//add project creation button. Add module pipeline. Rendering?????
+
+extern(C) void onExternalCall(string seq, string req, void* arg)
 {
-    // Инициализация webview (true означает режим отладки/дека)
-    auto wv = WebView(true, null);
-    
+	auto json = parseJSON(req);
+	string action = json[0].str; 
+    writeln("got: ", action);
+    update(action);
+    auto wv = cast(WebView*) arg;
+    if (wv !is null)
+		wv.ret(seq, 0, `""`); 
+}
+
+void main(string[] args)
+{
+	if (args != null && args.length > 1)
+	{
+		if (args[1] == "--debugMode")
+			Debug = true;
+	}
+	writeln(Debug); //arguments test
+	
+    WebView wv = WebView(Debug, null);
     wv.setTitle("D3 Editor");
     wv.setSize(1280, 720, WindowSizeHint.None);
-    	//const char* path = tinyfd_selectFolderDialog("Select Project Root","");
-	//if (path == "")
+    //const char* path = tinyfd_selectFolderDialog("Select Project Root","");
+	/*if (path == "")
 	//	return;
-	//else
-	    string fileUrl = "file://" ~ "/home/fff/Downloads/sssss.html";
-	//0	writeln(path);
-	//string dstr = fromStringz(path).idup;
-    // Загрузка локального HTML-интерфейса или UI со встоенного сервера
-    // Можно использовать HTML-строку или путь к файлу: "file://index.html"
-    wv.navigate(/*"data:text/html,<!DOCTYPE html><html><body>" ~
-                "<h1>CubeD Editor</h1>" ~
-                "<div id='viewport' style='width:640px;height:480px;background:#222;'>Viewport Canvas</div>" ~
-                "<button onclick='external.invoke(\"click_action\")'>Press Me</button>" ~
-                "</body></html>"*/fileUrl );
-	//alias BindCallback = extern(C) void function (string seq, string req, void* arg);
-	 // void bind(string name, BindCallback fn, void* arg)
-    // Подключение обратного вызова для связи JavaScript -> D
-   wv.bind("external", (string seq, string req, void* arg) {
-        writeln("Получено из JS: ", req);
-        // Здесь можно обрабатывать клики по кнопкам UI, изменение параметров и т.д.
-            wv.ret(seq, 0, `""`); 
-    }, null);
-
+	else*/
+	
+	// replace with better ui lib!!!!!
+	//!!!!
+	string fileUrl = "file://" ~ "/home/fff/Downloads/sssss.html"; // repalce with dynamic path + copyfiles in dub.json
+	//hello! if someone is reading ts
+    wv.navigate(fileUrl );
+    wv.bind("external", &onExternalCall, &wv);
     wv.run();
-    
+}
 
-		
-	try {		
-		auto compile = execute(["dub", "run", "--compiler=ldc2"], null, Config.none, size_t.max, r"/home/fff/Projects/CubeD/");
+ void update(string action)
+{
+	if (action == "dub_run_ldc2")
+	{
+		writeln("test");
+		/*try {		
+			auto compile = execute(["dub", "run", "--compiler=gdc"], null, Config.none, size_t.max, r"/home/fff/Projects/CubeD/");
 			if (compile.status != 0) 
-			{
-				writeln("Compilation failed:\n", compile.output);
-			}
-			
-	}
-	catch (Exception e) {
-        writeln(e.msg);
+				writeln("Compilation failed:\n", compile.output);		
+		}
+		catch (Exception e) {
+			writeln(e.msg);
+		}*/
 	}
 }
