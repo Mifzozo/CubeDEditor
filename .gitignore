@@ -2,6 +2,7 @@
 docs.json
 __dummy.html
 docs/
+bin/
 /cubed_editor
 cubed_editor.so
 cubed_editor.dylib
