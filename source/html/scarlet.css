@@ -1,0 +1,21 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+p {
+    color: #ffffff;
+    font-size: 200%;
+}
+.main{
+    background-color: #1b1616;
+}
+.main_welcome{
+    padding: 30px 0% 0% 30px;
+}
+.main_actlist{
+    padding: 10px 0% 0% 30px; 
+}
+.main_actlist_btn{
+    background-color: rgb(216, 92, 193);
+    color: #ffffff;
+}

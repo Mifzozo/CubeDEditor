@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link  id="app-style" rel="stylesheet" href="scarlet.css"/>
+    <!--fetching theme<script>
+    fetch('config.ini')
+        .then(response => response.text())
+        .then(text => {
+            // Ищем строку вида theme=имя_файла.css
+            const match = text.match(/^\s*theme\s*=\s*(.+)$/m);
+            if (match && match[1]) {
+                document.getElementById('app-style').href = match[1].trim();
+            }
+        })
+        .catch(err => console.error('Ошибка загрузки INI:', err));
+        
+    </script>-->
+    <!-- <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const text = await callD('getConfig');
+            const match = text.match(/^\s*theme\s*=\s*(.+)$/m);
+            if (match && match[1]) {
+                document.getElementById('app-style').href = match[1].trim();
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки INI:', err);
+        }
+    }); 
+    </script>-->
+    <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const text = await callD('getConfig');
+            
+            // 1. Смотрим, что реально вернул D (тип данных и содержимое)
+            console.log('Тип ответа:', typeof text);
+            console.log('Сырой ответ из D:', JSON.stringify(text));
+
+            // 2. Проверяем регулярку
+            const match = text.match(/^\s*theme\s*=\s*(.+)$/m);
+            console.log('Результат поиска (match):', match);
+
+            const styleTag = document.getElementById('app-style');
+            console.log('Найден ли тег <link>:', styleTag);
+
+            if (match && match[1] && styleTag) {
+                const newHref = match[1].trim();
+                styleTag.href = newHref;
+                console.log('Установлен новый href:', styleTag.href);
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки INI:', err);
+        }
+    });
+</script>
+</head>
+<body class="main">
+    <p class="main_welcome">Welcome to D<sup>3</sup> game engine</p>
+    <div class="main_actlist">
+        <button type="button" class="main_actlist_btn" onclick="callD('dub_run_ldc2')">run cubed proto</button>
+    </div>
+</body>
+</html>
